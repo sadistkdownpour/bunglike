@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://ihd2heu3eckg"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_japmx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bdnjf"]
+
+[node name="PlayerBody" type="CharacterBody2D"]
+
+[node name="playersprite" type="Sprite2D" parent="."]
+position = Vector2(-0.12499988, 0.12500009)
+scale = Vector2(18.25, 19.75)
+texture = SubResource("PlaceholderTexture2D_japmx")
+
+[node name="playercollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bdnjf")
