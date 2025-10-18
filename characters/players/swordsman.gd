@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@export var MaxSpeed: float = 150.0
-@export var Acceleration: float = 600.0
-@export var Friction: float = 800.0
+@export var MaxSpeed: float = 300.0
+@export var Acceleration: float = 800.0
+@export var Friction: float = 1000.0
 @export var BaseAttackDamage: float = 20.0
 
 @onready var Skill: Node = $ParrySkill
@@ -15,15 +15,15 @@ func _physics_process(delta: float) -> void:
 	HandleActions()
 
 
-func HandleMovement(delta: float) -> void:
+func HandleMovement(_delta: float) -> void:
 	InputVector = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
 
 	var TargetVelocity: Vector2 = Vector2.ZERO
 	if InputVector.length() > 0:
 		TargetVelocity = InputVector.normalized() * MaxSpeed
-		velocity = velocity.move_toward(TargetVelocity, Acceleration * delta)
+		velocity = velocity.move_toward(TargetVelocity, Acceleration)
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, Friction * delta)
+		velocity = velocity.move_toward(Vector2.ZERO, Friction)
 
 	move_and_slide()
 
